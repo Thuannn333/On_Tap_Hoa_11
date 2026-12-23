@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn tập kiến thức Hóa học 11 (Bài 1 – Bài 16) – Kết nối tri thức</title>
+  <style>
+    :root {
+      --chem-dark: #431c7a;
+      --chem: #6b35b8;
+      --chem-light: #8957d6;
+      --chem-soft: #f1ebfc;
+      --chem-pale: #f8f5fe;
+      --accent: #5b21b6;
+      --text: #251f33;
+      --muted: #655d78;
+      --border: #dfd6f2;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #f7f4fc, #ede6fa);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container { width: min(1100px, 92%); margin: 34px auto; }
+    header {
+      padding: 40px 26px;
+      text-align: center;
+      color: var(--white);
+      background: linear-gradient(135deg, #471d85, #7b46cc);
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(67, 28, 122, 0.17);
+    }
+    header .eyebrow {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 4px 14px;
+      font-size: 13px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    header h1 { margin: 0; font-size: clamp(26px, 4vw, 39px); line-height: 1.25; }
+    header p.subtitle { margin: 12px 0 0; font-size: 16px; opacity: 0.95; }
+    .stats-bar { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    main { display: grid; gap: 22px; margin-top: 24px; }
+    section {
+      padding: 26px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 5px 18px rgba(67, 28, 122, 0.06);
+    }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 8px;
+      color: var(--chem-dark);
+      font-size: 22px;
+    }
+    .section-desc { margin: 0 0 18px 48px; color: var(--muted); font-size: 14.5px; }
+    .number {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      color: var(--white);
+      background: var(--chem);
+      border-radius: 50%;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .chapter-label {
+      margin: 20px 0 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chapter-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .lesson-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .lesson-link {
+      display: flex;
+      align-items: center;
+      min-height: 62px;
+      padding: 13px 16px;
+      color: var(--chem-dark);
+      text-decoration: none;
+      font-weight: 600;
+      background: var(--chem-pale);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .lesson-link::before {
+      content: "✓";
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      margin-right: 12px;
+      color: var(--white);
+      background: var(--chem-light);
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .lesson-link.review::before { content: "★"; background: #0f766e; }
+    .lesson-link:hover {
+      background: var(--chem-soft);
+      border-color: #b494ea;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(67, 28, 122, 0.1);
+    }
+    .lesson-text { display: flex; flex-direction: column; gap: 2px; }
+    .lesson-sub { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+    .practice-area {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      background: #fcfaff;
+      border: 2px dashed #cbb8ee;
+      border-radius: 12px;
+    }
+    .practice-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      padding: 14px 18px;
+      color: var(--chem-dark);
+      text-decoration: none;
+      font-weight: 700;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .practice-link:hover {
+      background: var(--chem-soft);
+      border-color: #b494ea;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(67, 28, 122, 0.1);
+    }
+    .practice-left { display: flex; align-items: center; gap: 12px; }
+    .practice-icon {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--chem);
+      color: var(--white);
+      font-size: 16px;
+    }
+    .practice-badge {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--chem-soft);
+      color: var(--chem-dark);
+      border: 1px solid #cbb8ee;
+    }
+    footer { padding: 22px 10px 8px; color: var(--muted); text-align: center; font-size: 13.5px; }
+    @media (max-width: 720px) {
+      .container { margin: 18px auto; }
+      section { padding: 19px; }
+      .section-desc { margin-left: 0; }
+      .lesson-grid { grid-template-columns: 1fr; }
+      .section-heading { font-size: 19px; }
+      .practice-link { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p class="eyebrow">Tài liệu học tập • Bộ sách Kết nối tri thức</p>
+      <h1>ÔN TẬP KIẾN THỨC HÓA HỌC 11</h1>
+      <p class="subtitle">Hệ thống hóa kiến thức từ Bài 1 đến Bài 16 (Chương 1 – Chương 4) • Luyện tập &amp; Thi thử chuẩn GDPT 2018</p>
+      <div class="stats-bar">
+        <span class="stat-pill">Đầy đủ 16 bài học (Bài 1 – 16)</span>
+        <span class="stat-pill">4 Chương trọng tâm (Vô cơ &amp; Hữu cơ)</span>
+        <span class="stat-pill">Ôn tập &amp; 2 Đề kiểm tra thử</span>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2 class="section-heading"><span class="number">1</span> Nội dung các bài học (Bài 1 – Bài 16)</h2>
+        <p class="section-desc">Mỗi bài gồm hệ thống phương trình – công thức trọng tâm, bảng so sánh, lưu ý hay nhầm lẫn và 6 câu tự luyện chấm điểm ngay.</p>
+
+        <div class="chapter-label">Chương 1 • Cân bằng hóa học (Bài 1 – Bài 3)</div>
+        <div class="lesson-grid">
+          <a class="lesson-link" href="Bai_1_Khai_niem_ve_can_bang_hoa_hoc.html">
+            <span class="lesson-text">
+              <span>Bài 1. Khái niệm về cân bằng hóa học</span>
+              <span class="lesson-sub">Phản ứng thuận nghịch, hằng số K<sub>C</sub>, nguyên lí Le Chatelier</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_2_Can_bang_trong_dung_dich_nuoc.html">
+            <span class="lesson-text">
+              <span>Bài 2. Cân bằng trong dung dịch nước</span>
+              <span class="lesson-sub">Sự điện li, thuyết Brønsted–Lowry, pH, chất chỉ thị &amp; chuẩn độ acid–base</span>
+            </span>
+          </a>
+          <a class="lesson-link review" href="Bai_3_On_tap_chuong_1.html">
+            <span class="lesson-text">
+              <span>Bài 3. Ôn tập chương 1</span>
+              <span class="lesson-sub">Tổng kết chuyển dịch cân bằng, tính pH &amp; bài tập chuẩn độ</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="chapter-label">Chương 2 • Nitrogen – Sulfur (Bài 4 – Bài 9)</div>
+        <div class="lesson-grid">
+          <a class="lesson-link" href="Bai_4_Nitrogen.html">
+            <span class="lesson-text">
+              <span>Bài 4. Nitrogen</span>
+              <span class="lesson-sub">Liên kết ba N≡N, tính trơ ở nhiệt độ thường, tính oxi hóa &amp; tính khử</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_5_Ammonia_Muoi_ammonium.html">
+            <span class="lesson-text">
+              <span>Bài 5. Ammonia – Muối ammonium</span>
+              <span class="lesson-sub">Cấu tạo NH<sub>3</sub>, tính base – tính khử, tổng hợp Haber–Bosch &amp; muối NH<sub>4</sub><sup>+</sup></span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_6_Mot_so_hop_chat_cua_nitrogen_voi_oxygen.html">
+            <span class="lesson-text">
+              <span>Bài 6. Một số hợp chất của nitrogen với oxygen</span>
+              <span class="lesson-sub">NO, NO<sub>2</sub>, mưa acid, hiện tượng phú dưỡng &amp; tính acid – oxi hóa của HNO<sub>3</sub></span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_7_Sulfur_va_sulfur_dioxide.html">
+            <span class="lesson-text">
+              <span>Bài 7. Sulfur và sulfur dioxide</span>
+              <span class="lesson-sub">Tính chất đơn chất S, tính oxi hóa – khử của SO<sub>2</sub> &amp; ứng dụng</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_8_Sulfuric_acid_va_muoi_sulfate.html">
+            <span class="lesson-text">
+              <span>Bài 8. Sulfuric acid và muối sulfate</span>
+              <span class="lesson-sub">H<sub>2</sub>SO<sub>4</sub> loãng vs đặc nóng, pha loãng an toàn, nhận biết ion SO<sub>4</sub><sup>2−</sup></span>
+            </span>
+          </a>
+          <a class="lesson-link review" href="Bai_9_On_tap_chuong_2.html">
+            <span class="lesson-text">
+              <span>Bài 9. Ôn tập chương 2</span>
+              <span class="lesson-sub">Sơ đồ chuyển hóa N, S &amp; phân biệt nhanh các hợp chất vô cơ</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="chapter-label">Chương 3 • Đại cương về hóa học hữu cơ (Bài 10 – Bài 14)</div>
+        <div class="lesson-grid">
+          <a class="lesson-link" href="Bai_10_Hop_chat_huu_co_va_hoa_hoc_huu_co.html">
+            <span class="lesson-text">
+              <span>Bài 10. Hợp chất hữu cơ và hóa học hữu cơ</span>
+              <span class="lesson-sub">Đặc điểm liên kết, phân loại, nhóm chức &amp; phổ hồng ngoại (IR)</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_11_Phuong_phap_tach_biet_va_tinh_che.html">
+            <span class="lesson-text">
+              <span>Bài 11. Phương pháp tách biệt và tinh chế</span>
+              <span class="lesson-sub">Chưng cất, chiết lỏng–lỏng / rắn–lỏng, kết tinh &amp; sắc kí cột</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_12_Cong_thuc_phan_tu_hop_chat_huu_co.html">
+            <span class="lesson-text">
+              <span>Bài 12. Công thức phân tử hợp chất hữu cơ</span>
+              <span class="lesson-sub">Công thức đơn giản nhất, công thức phân tử &amp; phổ khối lượng (MS)</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_13_Cau_tao_hoa_hoc_hop_chat_huu_co.html">
+            <span class="lesson-text">
+              <span>Bài 13. Cấu tạo hóa học hợp chất hữu cơ</span>
+              <span class="lesson-sub">Thuyết cấu tạo hóa học, công thức cấu tạo, đồng đẳng &amp; đồng phân</span>
+            </span>
+          </a>
+          <a class="lesson-link review" href="Bai_14_On_tap_chuong_3.html">
+            <span class="lesson-text">
+              <span>Bài 14. Ôn tập chương 3</span>
+              <span class="lesson-sub">Tổng hợp đọc phổ IR – MS, lập CTPT &amp; viết đồng phân cấu tạo</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="chapter-label">Chương 4 • Hydrocarbon (Bài 15 – Bài 16)</div>
+        <div class="lesson-grid">
+          <a class="lesson-link" href="Bai_15_Alkane.html">
+            <span class="lesson-text">
+              <span>Bài 15. Alkane</span>
+              <span class="lesson-sub">C<sub>n</sub>H<sub>2n+2</sub>, danh pháp IUPAC, thế halogen, cracking – reforming &amp; cháy</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_16_Hydrocarbon_khong_no.html">
+            <span class="lesson-text">
+              <span>Bài 16. Hydrocarbon không no (Alkene &amp; Alkyne)</span>
+              <span class="lesson-sub">Đồng phân hình học cis–trans, quy tắc Markovnikov, cộng Br<sub>2</sub>, AgNO<sub>3</sub>/NH<sub>3</sub></span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading"><span class="number">2</span> Bài tập và ôn tập (Bài 1 – Bài 16)</h2>
+        <p class="section-desc">Hệ thống bài tập bám sát Chương 1–4 giúp ôn luyện theo từng chương và làm đề kiểm tra thử bấm giờ chuẩn cấu trúc GDPT 2018.</p>
+        <div class="practice-area">
+          <a class="practice-link" href="Bai_tap_on_tap_Hoa_11_Bai_1_16.html">
+            <span class="practice-left">
+              <span class="practice-icon">✎</span>
+              <span class="lesson-text">
+                <span>1. Bài tập ôn tập tổng hợp Hóa học 11 (Bài 1 – Bài 16)</span>
+                <span class="lesson-sub">32 câu Trắc nghiệm + 8 câu Đúng/Sai • Lọc theo từng Chương 1–4 • Giải thích chi tiết ngay</span>
+              </span>
+            </span>
+            <span class="practice-badge">Tự luyện</span>
+          </a>
+
+          <a class="practice-link" href="Kiem_tra_thu_Hoa_11_De_1.html">
+            <span class="practice-left">
+              <span class="practice-icon">⏱</span>
+              <span class="lesson-text">
+                <span>2. Kiểm tra thử Hóa học 11 (Bài 1 – 16) – Đề số 1</span>
+                <span class="lesson-sub">45 phút • 16 câu Trắc nghiệm (4,0đ) + 4 câu Đúng/Sai (4,0đ) + 4 câu Trả lời ngắn (2,0đ) • Xáo đề tự động</span>
+              </span>
+            </span>
+            <span class="practice-badge">Đề thi thử 1</span>
+          </a>
+
+          <a class="practice-link" href="Kiem_tra_thu_Hoa_11_De_2.html">
+            <span class="practice-left">
+              <span class="practice-icon">★</span>
+              <span class="lesson-text">
+                <span>3. Kiểm tra thử Hóa học 11 (Bài 1 – 16) – Đề số 2 (Thông hiểu &amp; Vận dụng)</span>
+                <span class="lesson-sub">45 phút • Bộ câu hỏi tính toán pH, phổ IR/MS &amp; hydrocarbon mới • Chấm điểm thang 10 &amp; lời giải chi tiết</span>
+              </span>
+            </span>
+            <span class="practice-badge">Đề thi thử 2</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Ôn tập kiến thức Hóa học 11 (Bài 1 – Bài 16) – Bộ sách Kết nối tri thức với cuộc sống
+    </footer>
+  </div>
+</body>
+</html>
