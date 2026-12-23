@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 16. Hydrocarbon không no (Alkene & Alkyne) | Hóa học 11 KNTT</title>
+<style>
+:root{
+  --dark:#431c7a;--main:#6b35b8;--pale:#f1ebfc;--ink:#251f33;--muted:#655d78;
+  --line:#dfd6f2;--paper:#ffffff;--bg:#f7f4fc;--gold:#fff2c2;--good-bg:#e7f7ee;--good:#166534;
+  --bad-bg:#fef2f2;--bad:#b91c1c;--shadow:0 8px 24px rgba(67,28,122,0.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#471d85,#7b46cc);color:#fff;padding:38px 18px 34px;text-align:center}
+header .top-bar{max-width:1100px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header .back-btn{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);transition:.18s}
+header .back-btn:hover{background:rgba(255,255,255,0.28)}
+header .tag{display:inline-block;border:1px solid rgba(255,255,255,0.5);border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+header h1{max-width:960px;margin:14px auto 8px;font-size:clamp(25px,4vw,38px);line-height:1.22}
+header p{margin:0 auto;max-width:820px;color:#f3ecff}
+.wrap{max-width:1100px;margin:22px auto;padding:0 18px 54px}
+nav{position:sticky;top:8px;z-index:10;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow)}
+nav a{color:var(--dark);text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:8px;transition:.15s}
+nav a:hover{background:var(--pale)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:var(--shadow);scroll-margin-top:86px}
+h2.section{display:flex;align-items:center;gap:12px;color:var(--dark);font-size:22px;margin:0 0 16px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:var(--pale);color:var(--main);font-weight:800;font-size:17px}
+h3{color:#512396;margin:18px 0 8px;font-size:18px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+.key{background:var(--gold);padding:1px 6px;border-radius:5px;font-weight:700;color:#734c00}
+.note{border-left:4px solid var(--main);background:#f5f0fd;padding:12px 15px;border-radius:8px;margin:14px 0}
+.warn{border-left:4px solid #d97706;background:#fffbeb;padding:12px 15px;border-radius:8px;margin:14px 0}
+.formula{background:#f9f6fe;border:1px dashed #a78bfa;border-radius:10px;padding:12px 16px;text-align:center;font-weight:700;color:var(--dark);margin:12px 0;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fcfbff}
+.card h3{margin:0 0 6px;font-size:16.5px}
+.pill{display:inline-block;background:var(--pale);color:var(--dark);padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--pale);color:var(--dark);font-weight:700}
+tr:nth-child(even) td{background:#fcfbff}
+.table-wrap{overflow-x:auto}
+.qbox{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0;background:#fcfbff}
+.qtitle{font-weight:700;margin-bottom:10px;color:var(--dark)}
+.option{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent;transition:.15s}
+.option:hover{background:#f4eefc}
+.option input{margin-top:4px;accent-color:var(--main);flex:none}
+.option.correct{background:var(--good-bg);border-color:#86efac;color:var(--good);font-weight:600}
+.option.wrong{background:var(--bad-bg);border-color:#fca5a5;color:var(--bad)}
+.tfrow{padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+.tfrow.correct{background:var(--good-bg);border-color:#86efac}
+.tfrow.wrong{background:var(--bad-bg);border-color:#fca5a5}
+.tfcontrols{display:flex;gap:18px;margin-top:7px}
+.tfcontrols label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfcontrols input{accent-color:var(--main)}
+.feedback{display:none;margin-top:9px;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.feedback.show{display:block}
+.feedback.good{background:var(--good-bg);color:var(--good)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 18px;font-weight:700;font-size:14.5px;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--main);color:#fff}
+.btn-primary:hover{background:var(--dark)}
+.btn-secondary{background:#ece4fa;color:var(--dark)}
+.btn-secondary:hover{background:#ddd0f7}
+#score{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--pale);border:1px solid #b99ee8;color:var(--dark);font-weight:700;font-size:16px}
+.lesson-footer-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--dark);text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 3px 10px rgba(67,28,122,0.06)}
+.nav-pill:hover{background:var(--pale);border-color:#b494ea}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:28px}
+@media (max-width:780px){
+  .grid,.grid-3{grid-template-columns:1fr}
+  .panel{padding:18px}
+  h2.section{font-size:19.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_11.html">← Về trang chủ</a>
+    <span class="tag">Chương 4 • Bài 16 • Hóa học 11 KNTT</span>
+  </div>
+  <h1>Bài 16. Hydrocarbon không no (Alkene & Alkyne)</h1>
+  <p>Alkene (CnH2n), Alkyne (CnH2n-2), đồng phân hình học cis–trans, phản ứng cộng Markovnikov, làm mất màu Br2/KMnO4 và phản ứng riêng của alk-1-yne.</p>
+</header>
+
+<div class="wrap">
+  <nav>
+    <a href="#cau-tao-dong-phan">1. Alkene, Alkyne & Cis-Trans</a>
+    <a href="#tinh-chat-khong-no">2. Phản ứng đặc trưng</a>
+    <a href="#luyen-tap">Luyện tập nhanh</a>
+  </nav>
+
+  <section class="panel" id="cau-tao-dong-phan">
+    <h2 class="section"><span class="num">1</span> Công thức, Danh pháp và Đồng phân hình học (cis – trans)</h2>
+    
+        <div class="grid">
+          <div class="card">
+            <span class="pill">Alkene (1 liên kết đôi C=C)</span>
+            <h3>C<sub>n</sub>H<sub>2n</sub> (n ≥ 2)</h3>
+            <ul>
+              <li>Đuôi tên gọi: <strong>-ene</strong> (ví dụ ethene, propene, but-1-ene, but-2-ene).</li>
+              <li><strong>Điều kiện có đồng phân hình học (cis–trans):</strong> Ở nối đôi R<sub>1</sub>R<sub>2</sub>C=CR<sub>3</sub>R<sub>4</sub> phải có <strong>R<sub>1</sub> ≠ R<sub>2</sub> và R<sub>3</sub> ≠ R<sub>4</sub></strong> (ví dụ <strong>but-2-ene</strong> có đồng phân cis và trans; propene và but-1-ene thì KHÔNG).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill">Alkyne (1 liên kết ba C≡C)</span>
+            <h3>C<sub>n</sub>H<sub>2n−2</sub> (n ≥ 2)</h3>
+            <ul>
+              <li>Đuôi tên gọi: <strong>-yne</strong> (ví dụ ethyne/acetylene, propyne, but-1-yne).</li>
+              <li><strong>Không có đồng phân hình học</strong> do hai nguyên tử C nối ba lai hóa sp thẳng hàng.</li>
+            </ul>
+          </div>
+        </div>
+        
+  </section>
+
+  <section class="panel" id="tinh-chat-khong-no">
+    <h2 class="section"><span class="num">2</span> Tính chất hóa học đặc trưng của Alkene và Alkyne</h2>
+    
+        <ul>
+          <li><strong>1. Phản ứng cộng (H<sub>2</sub>, Br<sub>2</sub>, HX, H<sub>2</sub>O):</strong>
+            <ul>
+              <li>Cả alkene và alkyne đều <strong>làm mất màu dung dịch Br<sub>2</sub></strong> ở điều kiện thường (dùng phân biệt với alkane).</li>
+              <li><strong>Quy tắc Markovnikov:</strong> Khi cộng tác nhân bất đối xứng HX (HCl, HBr, H<sub>2</sub>O) vào nối đôi bất đối xứng, nguyên tử <strong>H ưu tiên cộng vào C có nhiều H hơn</strong>, còn X (−Cl, −Br, −OH) cộng vào C có ít H hơn.</li>
+              <li>Cộng H<sub>2</sub> với xúc tác <strong>Lindlar</strong> (PbCO<sub>3</sub>/Pd) dừng lại ở giai đoạn tạo <strong>alkene</strong>; với xúc tác Ni/t° tạo alkane.</li>
+            </ul>
+          </li>
+          <li><strong>2. Phản ứng trùng hợp:</strong> n CH<sub>2</sub>=CH<sub>2</sub> —(t°, p, xt)→ (–CH<sub>2</sub>–CH<sub>2</sub>–)<sub>n</sub> (nhựa PE); trùng hợp propene → PP.</li>
+          <li><strong>3. Phản ứng oxi hóa:</strong> Làm mất màu tím của <strong>dung dịch KMnO<sub>4</sub></strong> ở điều kiện thường (tạo MnO<sub>2</sub> kết tủa nâu đen).</li>
+          <li><strong>4. Phản ứng riêng của Alk-1-yne (có nối ba đầu mạch −C≡CH):</strong> Tác dụng với dung dịch <strong>AgNO<sub>3</sub>/NH<sub>3</sub></strong> tạo <span class="key">kết tủa màu vàng nhạt</span> (ví dụ CH≡CH + 2AgNO<sub>3</sub> + 2NH<sub>3</sub> → AgC≡CAg↓ + 2NH<sub>4</sub>NO<sub>3</sub>). Dùng để <strong>nhận biết alk-1-yne</strong> với alkene và alk-2-yne!</li>
+        </ul>
+        
+  </section>
+
+  <section class="panel" id="luyen-tap">
+    <h2 class="section"><span class="num">✓</span> Luyện tập củng cố cuối bài</h2>
+    <p>Hoàn thành <strong>5 câu trắc nghiệm nhiều lựa chọn</strong> và <strong>1 câu Đúng/Sai (4 ý)</strong> dưới đây rồi bấm <em>Kiểm tra kết quả</em> để tự đánh giá.</p>
+    <h3>Phần I. Trắc nghiệm nhiều lựa chọn</h3>
+    <div id="mcq"></div>
+    <h3>Phần II. Trắc nghiệm Đúng / Sai</h3>
+    <p><strong>Câu 6.</strong> Xét các nhận định sau về Alkene và Alkyne:</p>
+    <div id="tf"></div>
+    <div class="feedback" id="tfFeedback"></div>
+    <div class="actions">
+      <button class="btn-primary" onclick="checkAll()">Kiểm tra kết quả</button>
+      <button class="btn-secondary" onclick="resetAll()">Làm lại</button>
+    </div>
+    <div id="score"></div>
+  </section>
+
+  <div class="lesson-footer-nav">
+    <a class="nav-pill" href="Bai_15_Alkane.html">← Bài 15. Alkane</a>
+    <a class="nav-pill" href="Trang_Chu_11.html">⌂ Trang chủ</a>
+    <a class="nav-pill" href="Bai_tap_on_tap_Hoa_11_Bai_1_16.html">Ôn tập Chương 1–4 → →</a>
+  </div>
+
+  <footer>Ôn tập kiến thức Hóa học 11 (Bài 1 – Bài 16) – Bộ sách Kết nối tri thức với cuộc sống</footer>
+</div>
+
+<script>
+const questions = [{"q": "Chất nào sau đây có đồng phân hình học (cis – trans)?", "a": ["Ethene (CH2=CH2).", "Propene (CH2=CH-CH3).", "But-1-ene (CH2=CH-CH2-CH3).", "But-2-ene (CH3-CH=CH-CH3)."], "k": 3, "why": "Ở but-2-ene, mỗi C mang nối đôi đều gắn 2 nhóm khác nhau là -H và -CH3 nên có đồng phân cis và trans."}, {"q": "Theo quy tắc Markovnikov, khi cho propene (CH2=CH-CH3) tác dụng với HBr, sản phẩm chính thu được là gì?", "a": ["1-bromopropane (CH2Br-CH2-CH3).", "2-bromopropane (CH3-CHBr-CH3).", "1,2-dibromopropane.", "Bromomethane."], "k": 1, "why": "H cộng vào =CH2 (nhiều H hơn), Br cộng vào =CH- (ít H hơn) ⇒ CH3-CHBr-CH3 (2-bromopropane)."}, {"q": "Thuốc thử nào dùng để phân biệt khí propyne (CH≡C-CH3) với khí propene (CH2=CH-CH3)?", "a": ["Dung dịch nước Br2.", "Dung dịch KMnO4.", "Dung dịch AgNO3 trong NH3.", "Nước vôi trong."], "k": 2, "why": "Cả hai đều làm mất màu Br2 và KMnO4, nhưng chỉ propyne (alk-1-yne) tạo kết tủa vàng nhạt với AgNO3/NH3."}, {"q": "Khi cho acetylene (CH≡CH) cộng H2 có mặt xúc tác Lindlar và đun nóng, sản phẩm chính thu được là gì?", "a": ["Ethane.", "Ethene.", "Methane.", "Butane."], "k": 1, "why": "Xúc tác Lindlar khử chọn lọc alkyne thành alkene (dừng ở nối đôi)."}, {"q": "Dãy chất nào sau đây đều làm mất màu dung dịch nước bromine ở điều kiện thường?", "a": ["Methane, ethane, propane.", "Ethylene, propene, acetylene.", "Ethane, acetylene, butane.", "Propane, but-1-ene, methane."], "k": 1, "why": "Ethylene, propene (alkene) và acetylene (alkyne) đều có liên kết bội nên cộng Br2 làm mất màu."}];
+const tfItems = [["a) Để phân biệt khí ethane và khí ethylene, có thể dẫn từng khí qua dung dịch nước bromine.", true, "Đúng – ethylene làm mất màu nước bromine còn ethane thì không."], ["b) But-2-yne (CH3-C≡C-CH3) phản ứng với dung dịch AgNO3/NH3 tạo kết tủa màu vàng nhạt.", false, "Sai – but-2-yne không có nguyên tử H linh động ở nối ba đầu mạch nên không phản ứng với AgNO3/NH3."], ["c) Trùng hợp ethylene thu được polymer polyethylene (PE) dùng làm túi nilon, màng bọc thực phẩm.", true, "Đúng – đây là ứng dụng quan trọng của ethylene."], ["d) Khi dẫn khí ethylene vào dung dịch KMnO4 thấy màu tím nhạt dần rồi mất màu và có kết tủa nâu đen (MnO2).", true, "Đúng – 3C2H4 + 2KMnO4 + 4H2O → 3C2H4(OH)2 + 2MnO2↓ + 2KOH."]];
+
+const mcq = document.getElementById("mcq");
+questions.forEach((q, i) => {
+  const box = document.createElement("div");
+  box.className = "qbox";
+  box.id = "q" + i;
+  box.innerHTML = `<div class="qtitle">Câu ${i + 1}. ${q.q}</div><div>${q.a.map((opt, j) => `<label class="option"><input type="radio" name="q${i}" value="${j}"><span><strong>${"ABCD"[j]}.</strong> ${opt}</span></label>`).join("")}</div><div class="feedback" id="f${i}"></div>`;
+  mcq.appendChild(box);
+});
+
+const tf = document.getElementById("tf");
+tfItems.forEach((item, i) => {
+  const row = document.createElement("div");
+  row.className = "tfrow";
+  row.id = "tf" + i;
+  row.innerHTML = `<div>${item[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;
+  tf.appendChild(row);
+});
+
+function sound(ok){
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return;
+    const c = new C(), o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination);
+    o.type = "sine";
+    o.frequency.setValueAtTime(ok ? 660 : 230, c.currentTime);
+    if(ok) o.frequency.setValueAtTime(880, c.currentTime + 0.12);
+    g.gain.setValueAtTime(0.001, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.11, c.currentTime + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.28);
+    o.start(); o.stop(c.currentTime + 0.29);
+    o.onended = () => c.close();
+  }catch(e){}
+}
+
+function checkQuestion(i){
+  const q = questions[i];
+  const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+  const f = document.getElementById("f" + i);
+  document.querySelectorAll(`#q${i} .option`).forEach((el, j) => {
+    el.classList.remove("correct", "wrong");
+    if(j === q.k) el.classList.add("correct");
+    if(chosen && j === Number(chosen.value) && j !== q.k) el.classList.add("wrong");
+  });
+  const ok = !!chosen && Number(chosen.value) === q.k;
+  f.className = "feedback show " + (ok ? "good" : "bad");
+  f.textContent = ok
+    ? "✓ Chính xác! " + q.why
+    : (chosen ? "✗ Chưa đúng. " : "Bạn chưa chọn đáp án. ") + "Đáp án đúng là " + "ABCD"[q.k] + ". " + q.why;
+  return ok;
+}
+
+function checkTF(){
+  let count = 0;
+  const keys = [];
+  tfItems.forEach((item, i) => {
+    const chosen = document.querySelector(`input[name="tf${i}"]:checked`);
+    const row = document.getElementById("tf" + i);
+    row.classList.remove("correct", "wrong");
+    if(chosen && (chosen.value === "true") === item[1]){
+      count++;
+      row.classList.add("correct");
+    } else {
+      row.classList.add("wrong");
+    }
+    keys.push(`${"abcd"[i]}) ${item[1] ? "Đúng" : "Sai"} (${item[2]})`);
+  });
+  const f = document.getElementById("tfFeedback");
+  f.className = "feedback show " + (count === 4 ? "good" : "bad");
+  f.innerHTML = `<strong>Kết quả phần Đúng/Sai: ${count}/4 ý đúng.</strong><br>${keys.join("<br>")}`;
+  return count;
+}
+
+function checkAll(){
+  let total = 0;
+  questions.forEach((_, i) => { if(checkQuestion(i)) total++; });
+  total += checkTF();
+  const s = document.getElementById("score");
+  s.style.display = "block";
+  s.textContent = `Tổng kết quả: ${total}/9 ý đúng. ` + (total >= 8 ? "Xuất sắc! Bạn đã nắm vững kiến thức bài này." : total >= 5 ? "Khá tốt! Hãy xem lại các câu chưa đúng để nhớ kỹ hơn." : "Hãy đọc lại phần tóm tắt kiến thức bên trên và thử lại nhé.");
+  sound(total >= 7);
+}
+
+function resetAll(){
+  questions.forEach((_, i) => {
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(x => x.checked = false);
+    document.querySelectorAll(`#q${i} .option`).forEach(el => el.classList.remove("correct", "wrong"));
+    const f = document.getElementById("f" + i);
+    f.className = "feedback"; f.textContent = "";
+  });
+  tfItems.forEach((_, i) => {
+    document.querySelectorAll(`input[name="tf${i}"]`).forEach(x => x.checked = false);
+    document.getElementById("tf" + i).classList.remove("correct", "wrong");
+  });
+  const tfF = document.getElementById("tfFeedback");
+  tfF.className = "feedback"; tfF.textContent = "";
+  document.getElementById("score").style.display = "none";
+}
+</script>
+</body>
+</html>
