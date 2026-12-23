@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiểm tra thử Hóa học 11 (Bài 1–16) – Đề số 2</title>
+<style>
+:root{--dark:#431c7a;--main:#6b35b8;--pale:#f1ebfc;--line:#dfd6f2;--ink:#251f33;--muted:#655d78;--bg:#f7f4fc;--good-bg:#e7f7ee;--good:#166534;--bad-bg:#fef2f2;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#0f5c5c,#1f8a85);color:#fff;padding:30px 18px;text-align:center}
+.top-bar{max-width:980px;margin:0 auto 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back-btn{color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35)}
+header h1{margin:6px 0;font-size:clamp(22px,4vw,32px)}
+header p{margin:0;color:#f3ecff}
+main{max-width:980px;margin:22px auto;padding:0 16px 50px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px;box-shadow:0 6px 20px rgba(67,28,122,0.06)}
+.intro{text-align:center;padding:32px 22px}
+.intro h2{color:var(--dark);margin-top:0}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0;text-align:left}
+.rule-card{background:#faf8fe;border:1px solid var(--line);border-radius:12px;padding:14px}
+.rule-card strong{color:var(--dark);display:block;margin-bottom:4px}
+.strict-box{display:inline-flex;align-items:center;gap:8px;background:#fffbeb;border:1px solid #f5d08a;padding:10px 14px;border-radius:10px;margin:10px 0 18px;font-size:14px;cursor:pointer}
+.strict-box input{accent-color:var(--main)}
+button{border:0;border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer;transition:.15s}
+.primary{background:var(--main);color:#fff}
+.primary:hover{background:var(--dark)}
+.secondary{background:#ece4fa;color:var(--dark)}
+.hidden{display:none!important}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10;background:rgba(247,244,252,0.96);backdrop-filter:blur(6px);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.timer{font-size:21px;font-weight:800;color:var(--dark);background:#fff;border:2px solid var(--line);padding:7px 15px;border-radius:10px;font-variant-numeric:tabular-nums}
+.timer.warning{color:var(--bad);border-color:#f87171;background:#fef2f2}
+.progress{color:var(--muted);font-weight:700;font-size:14.5px}
+h2.section{color:var(--dark);font-size:20px;margin:22px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--pale)}
+.question{border:1px solid var(--line);border-radius:13px;padding:18px;margin:13px 0;background:#fff}
+.lesson{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--main);font-weight:700;margin-bottom:6px}
+.qhead{font-weight:700;margin-bottom:11px;color:var(--ink)}
+.option{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent}
+.option:hover{background:#f4eefc}
+.option input{margin-top:4px;accent-color:var(--main);flex:none}
+.tfrow{padding:11px 0;border-top:1px solid #f0eaf9}
+.tfrow:first-of-type{border-top:0}
+.tfchoices{display:flex;gap:18px;margin-top:6px}
+.tfchoices label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfchoices input{accent-color:var(--main)}
+.short-input{width:100%;max-width:280px;padding:10px 12px;border:1.5px solid #c5b0ea;border-radius:9px;font-size:16px;font-weight:700;color:var(--dark);outline:none}
+.short-input:focus{border-color:var(--main);box-shadow:0 0 0 3px rgba(107,53,184,0.12)}
+.result{text-align:center}
+.score{font-size:44px;font-weight:800;color:var(--main);margin:10px 0}
+.score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.score-box{background:#faf8fe;border:1px solid var(--line);border-radius:12px;padding:14px}
+.score-box span{display:block;font-size:13px;color:var(--muted)}
+.score-box strong{font-size:20px;color:var(--dark)}
+.review-item{text-align:left;border:1px solid var(--line);border-radius:12px;padding:15px;margin:11px 0;background:#fcfbff}
+.review-item.ok{border-left:5px solid #16a34a;background:#f4fcf7}
+.review-item.no{border-left:5px solid #dc2626;background:#fff8f8}
+.rev-ans{font-size:14.5px;margin-top:6px}
+.rev-why{font-size:14px;color:var(--muted);margin-top:5px}
+.btn-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+@media (max-width:720px){.rules,.score-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_11.html">← Về trang chủ</a>
+    <a class="back-btn" href="Kiem_tra_thu_Hoa_11_De_1.html">← Quay lại Đề số 1</a>
+  </div>
+  <h1>KIỂM TRA THỬ HÓA HỌC 11 – ĐỀ SỐ 2</h1>
+  <p>Chương 1 – Chương 4 (Bài 1 – Bài 16) • Thông hiểu &amp; Vận dụng • Thời gian: 45 phút</p>
+</header>
+
+<main>
+  <section class="panel intro" id="startPanel">
+    <h2>Cấu trúc đề kiểm tra Hóa học 11 chuẩn GDPT 2018 (Bài 1 – Bài 16)</h2>
+    <p>Thời gian làm bài: <strong>45 phút</strong> • Tổng điểm: <strong>10,0 điểm</strong> • Tự động xáo trộn câu hỏi và phương án mỗi lần thi.</p>
+    <div class="rules">
+      <div class="rule-card"><strong>Phần I • Trắc nghiệm (4,0đ)</strong>16 câu nhiều lựa chọn (0,25 điểm / câu đúng).</div>
+      <div class="rule-card"><strong>Phần II • Đúng / Sai (4,0đ)</strong>4 câu (mỗi câu 4 ý). Thang lũy tiến: 1 ý = 0,1đ; 2 ý = 0,25đ; 3 ý = 0,5đ; 4 ý = 1,0đ.</div>
+      <div class="rule-card"><strong>Phần III • Trả lời ngắn (2,0đ)</strong>4 câu điền số / giá trị ngắn (0,5 điểm / câu đúng).</div>
+    </div>
+    <div>
+      <label class="strict-box">
+        <input type="checkbox" id="strictMode">
+        <span><strong>Chế độ phòng thi nghiêm túc</strong> (tự động nộp bài nếu chuyển tab / rời cửa sổ trình duyệt)</span>
+      </label>
+    </div>
+    <button class="primary" id="startBtn">Bắt đầu làm bài (45:00)</button>
+  </section>
+
+  <section id="quizPanel" class="hidden">
+    <div class="topbar">
+      <div class="timer" id="timer">45:00</div>
+      <div class="progress" id="progressText">Đã làm: 0 / 24 câu</div>
+      <button class="primary" id="submitBtn">Nộp bài &amp; Chấm điểm</button>
+    </div>
+
+    <div class="panel">
+      <h2 class="section">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (4,0 điểm)</h2>
+      <div id="mcContainer"></div>
+
+      <h2 class="section">PHẦN II. Câu trắc nghiệm Đúng / Sai (4,0 điểm)</h2>
+      <div id="tfContainer"></div>
+
+      <h2 class="section">PHẦN III. Câu trắc nghiệm Trả lời ngắn (2,0 điểm)</h2>
+      <p style="color:var(--muted);font-size:14.5px;margin-top:0">Nhập số nguyên hoặc số thập phân (dùng dấu phẩy hoặc dấu chấm đều được chấp nhận).</p>
+      <div id="saContainer"></div>
+
+      <div class="btn-row">
+        <button class="primary" onclick="confirmSubmit()">Nộp bài ngay</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel result hidden" id="resultPanel">
+    <h2 style="color:var(--dark);margin-top:0">KẾT QUẢ KIỂM TRA THỬ</h2>
+    <p id="resultMessage" style="color:var(--muted)"></p>
+    <div class="score" id="totalScore">0,00 / 10 điểm</div>
+    <div class="score-grid">
+      <div class="score-box"><span>Phần I (Trắc nghiệm)</span><strong id="mcScore">0/16</strong></div>
+      <div class="score-box"><span>Phần II (Đúng / Sai)</span><strong id="tfScore">0,00 / 4,0đ</strong></div>
+      <div class="score-box"><span>Phần III (Trả lời ngắn)</span><strong id="saScore">0/4</strong></div>
+    </div>
+    <div class="btn-row">
+      <button class="primary" id="newBtn">Làm lại (Xáo đề mới)</button>
+      <button class="secondary" id="exitBtn">Quay lại màn hình bắt đầu</button>
+    </div>
+    <h2 class="section" style="text-align:left;margin-top:28px">Chi tiết đáp án và lời giải</h2>
+    <div id="reviewContainer"></div>
+  </section>
+</main>
+
+<script>
+const BANK = {"mc": [{"lesson": "Bài 1", "q": "Cho cân bằng: PCl5(g) ⇌ PCl3(g) + Cl2(g) (ΔrH° > 0). Tác động nào làm cân bằng chuyển dịch theo chiều thuận?", "opts": ["Tăng nhiệt độ.", "Tăng áp suất.", "Thêm khí Cl2.", "Giảm nhiệt độ."], "k": 0, "why": "Phản ứng thuận thu nhiệt (ΔH > 0) nên tăng nhiệt độ làm cân bằng chuyển dịch thuận."}, {"lesson": "Bài 2", "q": "Trộn 50 mL dung dịch HCl 0,2 M với 50 mL dung dịch NaOH 0,2 M. Giá trị pH của dung dịch thu được ở 25°C là bao nhiêu?", "opts": ["1.", "7.", "13.", "2."], "k": 1, "why": "nH+ = nOH- = 0,01 mol → trung hòa vừa đủ, pH = 7."}, {"lesson": "Bài 3", "q": "Pha loãng 20 mL dung dịch NaOH có pH = 13 bằng nước cất đến 200 mL. Giá trị pH của dung dịch sau pha loãng là bao nhiêu?", "opts": ["12.", "11.", "14.", "13."], "k": 0, "why": "Thể tích tăng 10 lần ⇒ [OH-] giảm từ 0,1 M xuống 0,01 M ⇒ pOH = 2 ⇒ pH = 12."}, {"lesson": "Bài 4", "q": "Trong tự nhiên, phản ứng nào xảy ra trong cơn mưa dông có sấm sét?", "opts": ["N2 + 3H2 ⇌ 2NH3.", "N2 + O2 ⇌ 2NO.", "2NH3 + H2SO4 → (NH4)2SO4.", "NH4Cl → NH3 + HCl."], "k": 1, "why": "Tia sét cung cấp năng lượng cao cho N2 + O2 ⇌ 2NO."}, {"lesson": "Bài 5", "q": "Muối nào sau đây nhiệt phân hoàn toàn tạo hỗn hợp khí NH3, CO2 và hơi H2O, thường dùng làm bột nở?", "opts": ["NH4Cl.", "NH4HCO3.", "(NH4)2SO4.", "Na2CO3."], "k": 1, "why": "NH4HCO3 —(t°)→ NH3↑ + CO2↑ + H2O↑."}, {"lesson": "Bài 6", "q": "Cho Fe tác dụng hoàn toàn với dung dịch HNO3 loãng, dư thu được khí NO là sản phẩm khử duy nhất. Muối thu được trong dung dịch là gì?", "opts": ["Fe(NO3)2.", "Fe(NO3)3.", "Fe2O3.", "NH4NO3."], "k": 1, "why": "HNO3 loãng dư oxi hóa Fe lên mức cao nhất +3 tạo Fe(NO3)3."}, {"lesson": "Bài 7", "q": "Chất nào sau đây có thể khử thủy ngân rơi vãi thành chất rắn an toàn ngay ở nhiệt độ thường?", "opts": ["Cát khô.", "Bột lưu huỳnh (S).", "Nước vôi trong.", "Muối ăn."], "k": 1, "why": "Hg + S → HgS."}, {"lesson": "Bài 8", "q": "Nhỏ H2SO4 đặc lên đường saccarôzơ thấy đường hóa đen và phồng lên. Khí sinh ra đẩy khối than phồng lên gồm hai khí nào?", "opts": ["H2 và O2.", "CO2 và SO2.", "N2 và NH3.", "CH4 và H2S."], "k": 1, "why": "Một phần C bị H2SO4 đặc oxi hóa: C + 2H2SO4(đ) → CO2↑ + 2SO2↑ + 2H2O."}, {"lesson": "Bài 10", "q": "Trên phổ IR của một chất hữu cơ thấy pic nhọn đặc trưng ở 1715 cm^-1 và KHÔNG có dải hấp thụ rộng vùng 3600–2500 cm^-1. Chất đó có thể thuộc loại nào?", "opts": ["Alcohol.", "Carboxylic acid.", "Ketone.", "Alkane."], "k": 2, "why": "Pic ở 1715 cm^-1 là C=O; không có vùng O–H (3600–2500 cm^-1) nên loại alcohol và acid → Ketone."}, {"lesson": "Bài 11", "q": "Để tách lấy tinh thể muối ăn (NaCl) từ nước biển tại các ruộng muối, người ta sử dụng phương pháp nào?", "opts": ["Chưng cất lôi cuốn hơi nước.", "Kết tinh (bay hơi nước biển).", "Chiết lỏng – lỏng.", "Sắc kí cột."], "k": 1, "why": "Làm bay hơi nước để nồng độ muối bão hòa và kết tinh thành tinh thể NaCl."}, {"lesson": "Bài 12", "q": "Đốt cháy hoàn toàn 0,1 mol một hợp chất hữu cơ X chỉ thu được 0,2 mol CO2 và 0,3 mol H2O. Biết M(X) = 46. CTPT của X là gì?", "opts": ["C2H6.", "C2H6O.", "C2H4O2.", "CH4O."], "k": 1, "why": "Số C = 2, số H = 6. M(X) = 46 ⇒ mO = 46 - 24 - 6 = 16 (1 O) ⇒ C2H6O."}, {"lesson": "Bài 13", "q": "Số đồng phân cấu tạo ứng với công thức phân tử C5H12 là bao nhiêu?", "opts": ["2.", "3.", "4.", "5."], "k": 1, "why": "Pentane, 2-methylbutane, 2,2-dimethylpropane (3 đồng phân)."}, {"lesson": "Bài 15", "q": "Quá trình cracking alkane C8H18 có thể tạo ra cặp sản phẩm nào sau đây?", "opts": ["C4H10 và C4H8.", "C4H10 và C4H10.", "C8H16 và O2.", "CO2 và H2O."], "k": 0, "why": "Cracking alkane tạo ra alkane ngắn hơn + alkene (tổng số C và H bảo toàn: 4+4=8 C; 10+8=18 H)."}, {"lesson": "Bài 15", "q": "Khi cho 2-methylbutane tác dụng với Cl2 (tỉ lệ 1:1, askt), sản phẩm thế monochloro chính được tạo thành khi Cl thế vào carbon bậc mấy?", "opts": ["Bậc I.", "Bậc II.", "Bậc III.", "Bậc IV."], "k": 2, "why": "2-methylbutane có C bậc III ở vị trí số 2 còn 1 H, Cl ưu tiên thế vào vị trí này."}, {"lesson": "Bài 16", "q": "Sản phẩm chính thu được khi cho but-1-ene (CH2=CH-CH2-CH3) cộng nước (xúc tác H+, t°) là gì?", "opts": ["Butan-1-ol.", "Butan-2-ol.", "Butane.", "Butanal."], "k": 1, "why": "Theo quy tắc Markovnikov: H vào C1, -OH vào C2 ⇒ butan-2-ol."}, {"lesson": "Bài 16", "q": "Dẫn 2,479 lít khí ethylene (đkc: 24,79 L/mol) qua bình đựng dung dịch Br2 dư. Khối lượng Br2 (M = 160) đã tham gia phản ứng là bao nhiêu?", "opts": ["8 gam.", "16 gam.", "32 gam.", "24 gam."], "k": 1, "why": "n(C2H4) = 0,1 mol ⇒ n(Br2) = 0,1 mol ⇒ m(Br2) = 0,1 × 160 = 16 gam."}], "tf": [{"lesson": "Bài 1 & 3", "stem": "Cho cân bằng sản xuất ammonia: N2(g) + 3H2(g) ⇌ 2NH3(g) có ΔrH° = -91,8 kJ.", "items": [["a) Khi tăng áp suất chung của hệ, cân bằng chuyển dịch theo chiều thuận.", true, "4 mol khí → 2 mol khí."], ["b) Thực tế người ta thực hiện ở 400–450°C (không quá thấp) để đảm bảo tốc độ phản ứng đủ nhanh.", true, "Nhiệt độ quá thấp phản ứng xảy ra rất chậm."], ["c) Nếu tách bớt NH3 ra khỏi hỗn hợp phản ứng, cân bằng chuyển dịch theo chiều nghịch.", false, "Sai – giảm nồng độ sản phẩm làm cân bằng chuyển dịch theo chiều THUẬN."], ["d) Hằng số cân bằng KC không phụ thuộc vào lượng chất xúc tác Fe sử dụng.", true, "KC chỉ phụ thuộc nhiệt độ."]]}, {"lesson": "Bài 6 & 8", "stem": "Xét các vấn đề môi trường và thí nghiệm vô cơ Chương 2:", "items": [["a) Mưa acid có thể phá hủy các công trình bằng đá vôi (CaCO3) do tạo phản ứng acid – muối carbonate.", true, "CaCO3 + 2H+ → Ca2+ + CO2↑ + H2O."], ["b) Hiện tượng phú dưỡng làm tăng lượng oxygen hòa tan trong nước giúp cá phát triển nhanh.", false, "Sai – phú dưỡng gây tảo nở hoa và phân hủy làm CẠN KIỆT oxygen hòa tan."], ["c) Khí SO2 vừa làm mất màu dung dịch Br2 vừa làm mất màu dung dịch KMnO4.", true, "SO2 thể hiện tính khử mạnh."], ["d) Khi bị bỏng acid H2SO4 đặc, việc đầu tiên cần làm là xả nhẹ dưới vòi nước sạch mát nhiều phút.", true, "Rửa trôi và làm mát vùng da bị bỏng trước khi sơ cứu y tế."]]}, {"lesson": "Bài 11 & 14", "stem": "Xét các phương pháp phân tích và tinh chế hợp chất hữu cơ:", "items": [["a) Chưng cất là phương pháp tách chất dựa vào sự khác nhau về nhiệt độ sôi.", true, "Chất sôi thấp hơn bay hơi trước."], ["b) Trên phổ khối lượng MS, pic có giá trị m/z lớn nhất (bỏ qua pic đồng vị) thường là pic ion phân tử [M+].", true, "Giúp xác định phân tử khối M."], ["c) Hai chất CH3-CH2-CH2-OH và CH3-CH(OH)-CH3 là đồng phân mạch carbon.", false, "Sai – cùng mạch 3C không nhánh, khác vị trí nhóm -OH nên là đồng phân VỊ TRÍ NHÓM CHỨC."], ["d) Sắc kí cột có thể dùng để tách các sắc tố xanh và vàng cam trong dịch chiết lá cây.", true, "Ứng dụng phổ biến của sắc kí cột."]]}, {"lesson": "Bài 15 & 16", "stem": "Xét phản ứng đốt cháy và phản ứng cộng của hydrocarbon:", "items": [["a) Đốt cháy hoàn toàn alkene luôn thu được số mol CO2 bằng số mol H2O.", true, "CnH2n + 3n/2 O2 → nCO2 + nH2O."], ["b) Cộng H2 dư (xúc tác Ni, t°) vào propyne thu được sản phẩm là propane.", true, "Alkyne cộng 2H2 tạo alkane."], ["c) Khí acetylene được dùng trong đèn xì oxy–acetylene để hàn cắt kim loại do cháy tỏa nhiệt rất cao.", true, "Nhiệt độ ngọn lửa lên tới ~3000°C."], ["d) Dùng dung dịch KMnO4 có thể phân biệt được propene và propyne.", false, "Sai – cả hai đều làm mất màu KMnO4; phải dùng AgNO3/NH3."]]}], "sa": [{"lesson": "Bài 2", "q": "Chuẩn độ 20 mL dung dịch HCl chưa biết nồng độ bằng dung dịch NaOH 0,1 M, tới điểm tương đương hết 30 mL NaOH. Nồng độ mol/L của dung dịch HCl là bao nhiêu?", "accept": ["0.15", "0,15"], "display": "0,15", "why": "C(HCl) = (0,1 × 30) / 20 = 0,15 M."}, {"lesson": "Bài 8", "q": "Hòa tan hoàn toàn 6,5 gam Zn (M = 65) bằng dung dịch H2SO4 đặc nóng dư thu được bao nhiêu mol khí SO2?", "accept": ["0.1", "0,1"], "display": "0,1", "why": "nZn = 0,1 mol. Bảo toàn e: 2·nZn = 2·nSO2 ⇒ nSO2 = 0,1 mol."}, {"lesson": "Bài 13", "q": "Ứng với công thức phân tử C4H10 có bao nhiêu đồng phân cấu tạo?", "accept": ["2"], "display": "2", "why": "Butane và 2-methylpropane (2 đồng phân)."}, {"lesson": "Bài 16", "q": "Cho 0,2 mol khí acetylene (C2H2) phản ứng hoàn toàn với lượng dư dung dịch AgNO3 trong NH3 thu được bao nhiêu gam kết tủa Ag2C2 (M = 240)?", "accept": ["48"], "display": "48", "why": "n(Ag2C2) = n(C2H2) = 0,2 mol ⇒ m = 0,2 × 240 = 48 gam."}]};
+
+const $ = id => document.getElementById(id);
+let current = null, clock = null, secondsLeft = 2700, submitted = false, examStarted = false, strictEnabled = false;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startExam(){
+  strictEnabled = $("strictMode").checked;
+  submitted = false;
+  examStarted = true;
+  secondsLeft = 45 * 60;
+  current = {
+    mc: shuffle(BANK.mc).map((q, idx) => {
+      const opts = shuffle(q.opts.map((text, j) => ({ text, correct: j === q.k })));
+      return { ...q, id: "mc_" + idx, shuffledOpts: opts };
+    }),
+    tf: shuffle(BANK.tf).map((q, idx) => ({ ...q, id: "tf_" + idx })),
+    sa: shuffle(BANK.sa).map((q, idx) => ({ ...q, id: "sa_" + idx }))
+  };
+  renderExam();
+  $("startPanel").classList.add("hidden");
+  $("resultPanel").classList.add("hidden");
+  $("quizPanel").classList.remove("hidden");
+  updateTimer();
+  updateProgress();
+  clearInterval(clock);
+  clock = setInterval(() => {
+    secondsLeft--;
+    updateTimer();
+    if(secondsLeft <= 0){
+      clearInterval(clock);
+      submitExam("Đã hết thời gian làm bài 45 phút.");
+    }
+  }, 1000);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderExam(){
+  $("mcContainer").innerHTML = current.mc.map((q, i) => `
+    <div class="question">
+      <div class="lesson">${q.lesson}</div>
+      <div class="qhead">Câu ${i + 1}. ${q.q}</div>
+      ${q.shuffledOpts.map((o, j) => `
+        <label class="option">
+          <input type="radio" name="${q.id}" value="${j}" onchange="updateProgress()">
+          <span><strong>${"ABCD"[j]}.</strong> ${o.text}</span>
+        </label>`).join("")}
+    </div>`).join("");
+
+  $("tfContainer").innerHTML = current.tf.map((q, i) => `
+    <div class="question">
+      <div class="lesson">${q.lesson}</div>
+      <div class="qhead">Câu ${i + 1}. ${q.stem}</div>
+      ${q.items.map((it, j) => `
+        <div class="tfrow">
+          <div>${it[0]}</div>
+          <div class="tfchoices">
+            <label><input type="radio" name="${q.id}_${j}" value="true" onchange="updateProgress()"> Đúng</label>
+            <label><input type="radio" name="${q.id}_${j}" value="false" onchange="updateProgress()"> Sai</label>
+          </div>
+        </div>`).join("")}
+    </div>`).join("");
+
+  $("saContainer").innerHTML = current.sa.map((q, i) => `
+    <div class="question">
+      <div class="lesson">${q.lesson}</div>
+      <div class="qhead">Câu ${i + 1}. ${q.q}</div>
+      <input class="short-input" type="text" id="${q.id}" placeholder="Nhập đáp án..." oninput="updateProgress()">
+    </div>`).join("");
+}
+
+function updateTimer(){
+  const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+  const ss = String(secondsLeft % 60).padStart(2, "0");
+  $("timer").textContent = `${mm}:${ss}`;
+  $("timer").classList.toggle("warning", secondsLeft <= 300);
+}
+
+function updateProgress(){
+  if(!current) return;
+  let done = 0;
+  current.mc.forEach(q => { if(document.querySelector(`input[name="${q.id}"]:checked`)) done++; });
+  current.tf.forEach(q => {
+    let ok = true;
+    for(let j = 0; j < 4; j++) if(!document.querySelector(`input[name="${q.id}_${j}"]:checked`)) ok = false;
+    if(ok) done++;
+  });
+  current.sa.forEach(q => { if(($(q.id)?.value || "").trim() !== "") done++; });
+  $("progressText").textContent = `Đã làm: ${done} / 24 câu`;
+}
+
+function confirmSubmit(){
+  if(confirm("Bạn chắc chắn muốn nộp bài để chấm điểm ngay?")) submitExam("Thí sinh đã chủ động nộp bài.");
+}
+
+function normNum(s){
+  return String(s || "").trim().toLowerCase().replace(",", ".").replace(/\s+/g, "");
+}
+
+function submitExam(reason = "Bài làm đã được nộp."){
+  if(submitted || !current) return;
+  submitted = true;
+  examStarted = false;
+  clearInterval(clock);
+
+  let mcCorrect = 0, tfPoints = 0, tfItemsCorrect = 0, saCorrect = 0;
+  const reviews = [];
+
+  current.mc.forEach((q, i) => {
+    const chosen = document.querySelector(`input[name="${q.id}"]:checked`);
+    const idx = chosen ? Number(chosen.value) : -1;
+    const rightIdx = q.shuffledOpts.findIndex(o => o.correct);
+    const ok = idx === rightIdx;
+    if(ok) mcCorrect++;
+    reviews.push(`
+      <div class="review-item ${ok ? "ok" : "no"}">
+        <div><strong>Phần I – Câu ${i + 1} (${q.lesson}):</strong> ${q.q}</div>
+        <div class="rev-ans">Bạn chọn: <strong>${idx >= 0 ? "ABCD"[idx] + ". " + q.shuffledOpts[idx].text : "Chưa trả lời"}</strong> • Đáp án đúng: <strong>${"ABCD"[rightIdx]}. ${q.shuffledOpts[rightIdx].text}</strong></div>
+        <div class="rev-why">💡 ${q.why}</div>
+      </div>`);
+  });
+
+  const tfTable = [0, 0.1, 0.25, 0.5, 1.0];
+  current.tf.forEach((q, i) => {
+    let cnt = 0;
+    const lines = [];
+    q.items.forEach((it, j) => {
+      const chosen = document.querySelector(`input[name="${q.id}_${j}"]:checked`);
+      const val = chosen ? (chosen.value === "true") : null;
+      const ok = val === it[1];
+      if(ok){ cnt++; tfItemsCorrect++; }
+      lines.push(`${ok ? "✓" : "✗"} ${it[0]} → <strong>Đáp án: ${it[1] ? "Đúng" : "Sai"}</strong> (${it[2]})`);
+    });
+    const pts = tfTable[cnt];
+    tfPoints += pts;
+    reviews.push(`
+      <div class="review-item ${cnt === 4 ? "ok" : "no"}">
+        <div><strong>Phần II – Câu ${i + 1} (${q.lesson}) — Đúng ${cnt}/4 ý (+${pts.toFixed(2).replace(".", ",")}đ):</strong> ${q.stem}</div>
+        <div class="rev-ans">${lines.join("<br>")}</div>
+      </div>`);
+  });
+
+  current.sa.forEach((q, i) => {
+    const raw = ($(q.id)?.value || "").trim();
+    const userVal = normNum(raw);
+    const accepted = q.accept.map(normNum);
+    const ok = accepted.includes(userVal);
+    if(ok) saCorrect++;
+    reviews.push(`
+      <div class="review-item ${ok ? "ok" : "no"}">
+        <div><strong>Phần III – Câu ${i + 1} (${q.lesson}):</strong> ${q.q}</div>
+        <div class="rev-ans">Bạn nhập: <strong>${raw || "Chưa trả lời"}</strong> • Đáp án đúng: <strong>${q.display}</strong></div>
+        <div class="rev-why">💡 ${q.why}</div>
+      </div>`);
+  });
+
+  const total = mcCorrect * 0.25 + tfPoints + saCorrect * 0.5;
+  $("quizPanel").classList.add("hidden");
+  $("resultPanel").classList.remove("hidden");
+  $("resultMessage").textContent = reason + " Dưới đây là điểm số và lời giải chi tiết từng câu.";
+  $("totalScore").textContent = `${total.toFixed(2).replace(".", ",")} / 10 điểm`;
+  $("mcScore").textContent = `${mcCorrect}/16 (${(mcCorrect * 0.25).toFixed(2).replace(".", ",")}đ)`;
+  $("tfScore").textContent = `${tfItemsCorrect}/16 ý (${tfPoints.toFixed(2).replace(".", ",")}đ)`;
+  $("saScore").textContent = `${saCorrect}/4 (${(saCorrect * 0.5).toFixed(2).replace(".", ",")}đ)`;
+  $("reviewContainer").innerHTML = reviews.join("");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("startBtn").addEventListener("click", startExam);
+$("submitBtn").addEventListener("click", confirmSubmit);
+$("newBtn").addEventListener("click", startExam);
+$("exitBtn").addEventListener("click", () => {
+  clearInterval(clock);
+  examStarted = false;
+  $("resultPanel").classList.add("hidden");
+  $("quizPanel").classList.add("hidden");
+  $("startPanel").classList.remove("hidden");
+});
+
+document.addEventListener("visibilitychange", () => {
+  if(examStarted && strictEnabled && document.visibilityState === "hidden"){
+    submitExam("Chế độ phòng thi: phát hiện chuyển tab hoặc thu nhỏ trình duyệt.");
+  }
+});
+</script>
+</body>
+</html>
