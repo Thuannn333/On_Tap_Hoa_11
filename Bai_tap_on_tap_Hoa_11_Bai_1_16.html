@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài tập ôn tập Hóa học 11 (Bài 1 – Bài 16)</title>
+<style>
+:root{--dark:#431c7a;--main:#6b35b8;--pale:#f1ebfc;--line:#dfd6f2;--ink:#251f33;--muted:#655d78;--bg:#f7f4fc;--good-bg:#e7f7ee;--good:#166534;--bad-bg:#fef2f2;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#471d85,#7b46cc);color:#fff;padding:34px 18px;text-align:center}
+.top-bar{max-width:1020px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back-btn{color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35)}
+.back-btn:hover{background:rgba(255,255,255,0.28)}
+header h1{margin:6px 0;font-size:clamp(24px,4vw,34px)}
+header p{margin:0;color:#f3ecff}
+main{max-width:1020px;margin:22px auto;padding:0 16px 50px}
+.toolbar{position:sticky;top:8px;z-index:10;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 8px 22px rgba(67,28,122,0.08);margin-bottom:18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{border:1px solid var(--line);background:#faf8fe;color:var(--dark);padding:7px 12px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer}
+.filter-btn.active{background:var(--main);color:#fff;border-color:var(--main)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button.act{border:0;border-radius:9px;padding:8px 14px;font-weight:700;font-size:13.5px;cursor:pointer}
+.primary{background:var(--main);color:#fff}
+.primary:hover{background:var(--dark)}
+.secondary{background:#ece4fa;color:var(--dark)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px rgba(67,28,122,0.05)}
+h2.sec{color:var(--dark);margin:0 0 14px;font-size:21px;border-bottom:2px solid var(--pale);padding-bottom:8px}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:16px;margin:13px 0;background:#fcfbff}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.badge{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--main);background:var(--pale);padding:3px 9px;border-radius:999px}
+.mini-check{border:1px solid #cbb8ee;background:#fff;color:var(--dark);padding:4px 10px;border-radius:7px;font-size:12.5px;font-weight:700;cursor:pointer}
+.mini-check:hover{background:var(--pale)}
+.qtitle{font-weight:700;margin-bottom:10px;color:var(--dark)}
+.option{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent}
+.option:hover{background:#f4eefc}
+.option input{margin-top:4px;accent-color:var(--main);flex:none}
+.option.correct{background:var(--good-bg);border-color:#86efac;color:var(--good);font-weight:600}
+.option.wrong{background:var(--bad-bg);border-color:#fca5a5;color:var(--bad)}
+.tfrow{padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin:7px 0;background:#fff}
+.tfrow.correct{background:var(--good-bg);border-color:#86efac}
+.tfrow.wrong{background:var(--bad-bg);border-color:#fca5a5}
+.tfchoices{display:flex;gap:18px;margin-top:6px}
+.tfchoices label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfchoices input{accent-color:var(--main)}
+.fb{display:none;margin-top:9px;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.fb.show{display:block}
+.fb.good{background:var(--good-bg);color:var(--good)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+#summary{display:none;background:var(--pale);border:1px solid #b99ee8;color:var(--dark);padding:16px 18px;border-radius:14px;margin-bottom:18px;font-weight:700;font-size:16.5px}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_11.html">← Về trang chủ</a>
+    <a class="back-btn" href="Kiem_tra_thu_Hoa_11_De_1.html">Sang Đề thi thử 1 →</a>
+  </div>
+  <h1>BÀI TẬP ÔN TẬP HÓA HỌC 11 (BÀI 1 – BÀI 16)</h1>
+  <p>Tổng hợp Chương 1–4 (32 câu Trắc nghiệm + 8 câu Đúng/Sai) • Lọc theo chương &amp; Giải thích chi tiết ngay</p>
+</header>
+
+<main>
+  <div class="toolbar">
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter('all', this)">Tất cả</button>
+      <button class="filter-btn" onclick="setFilter('c1', this)">Ch.1 Cân bằng</button>
+      <button class="filter-btn" onclick="setFilter('c2', this)">Ch.2 N – S</button>
+      <button class="filter-btn" onclick="setFilter('c3', this)">Ch.3 Đại cương HC</button>
+      <button class="filter-btn" onclick="setFilter('c4', this)">Ch.4 Hydrocarbon</button>
+    </div>
+    <div class="actions">
+      <button class="act primary" onclick="checkAll()">Chấm toàn bộ</button>
+      <button class="act secondary" onclick="shuffleQuestions()">Xáo câu hỏi</button>
+      <button class="act secondary" onclick="resetAll()">Làm lại</button>
+    </div>
+  </div>
+
+  <div id="summary"></div>
+
+  <section class="panel">
+    <h2 class="sec">Phần I. Trắc nghiệm nhiều lựa chọn (<span id="mcCount"></span> câu)</h2>
+    <div id="mcList"></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="sec">Phần II. Trắc nghiệm Đúng / Sai (<span id="tfCount"></span> câu)</h2>
+    <div id="tfList"></div>
+  </section>
+
+  <footer>Ôn tập kiến thức Hóa học 11 (Bài 1 – Bài 16) – Bộ sách Kết nối tri thức với cuộc sống</footer>
+</main>
+
+<script>
+let MC = [{"g": "c1", "lesson": "Bài 1", "q": "Ở trạng thái cân bằng hóa học, tốc độ phản ứng thuận (vt) và tốc độ phản ứng nghịch (vn) có quan hệ như thế nào?", "opts": ["vt = vn = 0.", "vt = vn ≠ 0.", "vt > vn.", "vt < vn."], "k": 1, "why": "Cân bằng hóa học là cân bằng động nên vt = vn ≠ 0."}, {"g": "c1", "lesson": "Bài 1", "q": "Cho cân bằng: 2NO2(g, nâu đỏ) ⇌ N2O4(g, không màu) có ΔrH° = -58 kJ. Khi ngâm bình kín chứa hỗn hợp trên vào nước đá (giảm nhiệt độ), màu hỗn hợp sẽ thay đổi thế nào?", "opts": ["Đậm màu nâu đỏ hơn.", "Nhạt màu dần do cân bằng chuyển dịch theo chiều thuận (tỏa nhiệt).", "Không thay đổi màu.", "Chuyển sang màu xanh lam."], "k": 1, "why": "Phản ứng thuận tỏa nhiệt (ΔH < 0) nên giảm T làm cân bằng chuyển dịch theo chiều thuận tạo N2O4 không màu."}, {"g": "c1", "lesson": "Bài 2", "q": "Theo thuyết Brønsted – Lowry, ion hoặc phân tử nào sau đây là base khi tan trong nước?", "opts": ["HCl.", "NH3.", "NH4+.", "HSO4-."], "k": 1, "why": "NH3 nhận H+ từ nước tạo NH4+ và OH-."}, {"g": "c1", "lesson": "Bài 2", "q": "Dung dịch H2SO4 0,005 M ở 25°C có giá trị pH bằng bao nhiêu?", "opts": ["2.", "2,3.", "3.", "12."], "k": 0, "why": "[H+] = 2 × 0,005 = 0,01 = 10^-2 M ⇒ pH = 2."}, {"g": "c1", "lesson": "Bài 2", "q": "Chuẩn độ 25 mL dung dịch HCl bằng dung dịch chuẩn NaOH 0,1 M (chỉ thị phenolphtalein). Tới điểm tương đương dùng hết 20 mL NaOH. Nồng độ dung dịch HCl là bao nhiêu?", "opts": ["0,08 M.", "0,125 M.", "0,1 M.", "0,05 M."], "k": 0, "why": "C(HCl) = (0,1 × 20) / 25 = 0,08 M."}, {"g": "c1", "lesson": "Bài 3", "q": "Trộn 100 mL dung dịch KOH 0,3 M với 100 mL dung dịch HCl 0,1 M thu được 200 mL dung dịch X. pH của dung dịch X là bao nhiêu?", "opts": ["1.", "12.", "13.", "7."], "k": 2, "why": "nOH- = 0,03 mol; nH+ = 0,01 mol ⇒ OH- dư = 0,02 mol trong 0,2 L ⇒ [OH-] = 0,1 M ⇒ pOH = 1 ⇒ pH = 13."}, {"g": "c2", "lesson": "Bài 4", "q": "Phân tử N2 khá trơ ở nhiệt độ thường do nguyên nhân chủ yếu nào?", "opts": ["N2 có khối lượng phân tử nhỏ.", "Phân tử N2 có liên kết ba (N≡N) rất bền vững.", "N2 không tan trong nước.", "N2 là khí không màu."], "k": 1, "why": "Liên kết ba N≡N có năng lượng liên kết 945 kJ/mol rất khó phá vỡ ở nhiệt độ thường."}, {"g": "c2", "lesson": "Bài 4", "q": "Phản ứng nào sau đây chứng minh N2 có tính oxi hóa?", "opts": ["N2 + O2 ⇌ 2NO.", "N2 + 3H2 ⇌ 2NH3.", "2NO + O2 → 2NO2.", "4NH3 + 3O2 → 2N2 + 6H2O."], "k": 1, "why": "Trong N2 + 3H2 ⇌ 2NH3, số oxi hóa của N giảm từ 0 xuống -3 nên N2 là chất oxi hóa."}, {"g": "c2", "lesson": "Bài 5", "q": "Khí NH3 tan rất tốt trong nước (ở 20°C, 1 lít nước hòa tan khoảng 700 lít NH3) là do nguyên nhân chính nào?", "opts": ["NH3 nhẹ hơn không khí.", "Phân tử NH3 phân cực và tạo được liên kết hydrogen với phân tử nước.", "NH3 có khối lượng mol lớn.", "NH3 tác dụng mãnh liệt tạo khí H2."], "k": 1, "why": "NH3 phân cực và tạo liên kết hydrogen mạnh với H2O."}, {"g": "c2", "lesson": "Bài 5", "q": "Nhỏ dung dịch NaOH vào ống nghiệm chứa dung dịch NH4Cl rồi đun nhẹ. Hiện tượng quan sát được là gì?", "opts": ["Có kết tủa trắng xuất hiện.", "Có khí mùi khai (NH3) thoát ra, làm giấy quỳ tím ẩm hóa xanh.", "Dung dịch chuyển màu hồng.", "Có khí màu nâu đỏ thoát ra."], "k": 1, "why": "NH4+ + OH- —(t°)→ NH3↑ + H2O."}, {"g": "c2", "lesson": "Bài 6", "q": "Hai khí thải công nghiệp là nguyên nhân chính gây ra hiện tượng mưa acid (pH < 5,6) là gì?", "opts": ["CH4 và N2.", "SO2 và NOx (NO, NO2).", "NH3 và H2.", "O2 và Ar."], "k": 1, "why": "SO2 và NOx bị oxi hóa trong khí quyển rồi hòa tan vào nước mưa tạo H2SO4 và HNO3."}, {"g": "c2", "lesson": "Bài 6", "q": "Hiện tượng phú dưỡng ở các ao hồ tù đọng xảy ra khi nguồn nước bị dư thừa quá mức hai nguyên tố nào?", "opts": ["C và H.", "N và P.", "Ca và Mg.", "Fe và Cu."], "k": 1, "why": "Sự tích tụ hợp chất chứa Nitrogen và Phosphorus gây tảo nở hoa và thiếu O2 trong nước."}, {"g": "c2", "lesson": "Bài 7", "q": "Phản ứng nào sau đây chứng tỏ khí SO2 có tính oxi hóa?", "opts": ["SO2 + Br2 + 2H2O → 2HBr + H2SO4.", "SO2 + 2H2S → 3S↓ + 2H2O.", "SO2 + 2NaOH → Na2SO3 + H2O.", "2SO2 + O2 ⇌ 2SO3."], "k": 1, "why": "Trong SO2 + 2H2S → 3S + 2H2O, số oxi hóa S giảm từ +4 xuống 0 nên SO2 là chất oxi hóa."}, {"g": "c2", "lesson": "Bài 8", "q": "Để nhận biết ion SO4^2- trong dung dịch Na2SO4, ta dùng thuốc thử nào sau đây?", "opts": ["Dung dịch NaCl.", "Dung dịch BaCl2 (tạo kết tủa trắng BaSO4 không tan trong acid).", "Dung dịch HCl.", "Dung dịch NaOH."], "k": 1, "why": "Ba2+ + SO4^2- → BaSO4↓ (trắng, bền trong acid mạnh)."}, {"g": "c2", "lesson": "Bài 8", "q": "Kim loại nào sau đây không tác dụng với dung dịch H2SO4 loãng nhưng tác dụng với H2SO4 đặc nóng tạo khí SO2?", "opts": ["Fe.", "Zn.", "Cu.", "Al."], "k": 2, "why": "Cu đứng sau H nên không phản ứng với H2SO4 loãng, chỉ phản ứng với H2SO4 đặc nóng."}, {"g": "c2", "lesson": "Bài 9", "q": "Cho 3 kim loại: Al, Fe, Cu. Có bao nhiêu kim loại trong dãy trên bị thụ động hóa trong dung dịch HNO3 đặc, nguội?", "opts": ["1.", "2.", "3.", "0."], "k": 1, "why": "Có 2 kim loại là Al và Fe (còn Cu vẫn phản ứng mạnh giải phóng NO2)."}, {"g": "c3", "lesson": "Bài 10", "q": "Chất nào sau đây KHÔNG phải là hợp chất hữu cơ?", "opts": ["CH4.", "NaHCO3.", "C2H5OH.", "CH3COOC2H5."], "k": 1, "why": "NaHCO3 là muối hydrocarbonate (hợp chất vô cơ)."}, {"g": "c3", "lesson": "Bài 10", "q": "Trên phổ hồng ngoại (IR), nhóm chức carboxyl (-COOH) đặc trưng bởi pic C=O (1760–1690 cm^-1) kết hợp với dải tù rất rộng của O–H ở vùng nào?", "opts": ["3300 – 2500 cm^-1.", "1000 – 800 cm^-1.", "2200 – 2100 cm^-1.", "500 – 400 cm^-1."], "k": 0, "why": "Dải O–H của nhóm -COOH rất rộng ở 3300 – 2500 cm^-1."}, {"g": "c3", "lesson": "Bài 11", "q": "Phương pháp nào được dùng để tách riêng hai chất lỏng tan vào nhau nhưng có nhiệt độ sôi khác nhau rõ rệt (như ethanol và nước)?", "opts": ["Chưng cất.", "Chiết lỏng – lỏng.", "Kết tinh.", "Lọc."], "k": 0, "why": "Chưng cất dựa vào sự khác nhau về nhiệt độ sôi của các chất lỏng."}, {"g": "c3", "lesson": "Bài 11", "q": "Tách riêng dầu ăn nổi trên bề mặt nước bằng phễu chiết là ứng dụng của phương pháp nào?", "opts": ["Chưng cất.", "Chiết lỏng – lỏng.", "Kết tinh.", "Sắc kí cột."], "k": 1, "why": "Hai chất lỏng không trộn lẫn tách lớp nên dùng phễu chiết (chiết lỏng – lỏng)."}, {"g": "c3", "lesson": "Bài 12", "q": "Hợp chất X có công thức đơn giản nhất là CH2O. Trên phổ khối lượng (MS) của X có pic ion phân tử [M+] ở m/z = 60. Công thức phân tử của X là gì?", "opts": ["CH2O.", "C2H4O2.", "C3H6O3.", "C4H8O4."], "k": 1, "why": "M(CH2O) = 30 ⇒ 60 / 30 = 2 ⇒ C2H4O2."}, {"g": "c3", "lesson": "Bài 12", "q": "Trên phổ khối lượng MS, pic ion phân tử [M+] của acetic acid (CH3COOH) xuất hiện tại giá trị m/z bằng bao nhiêu?", "opts": ["46.", "60.", "74.", "30."], "k": 1, "why": "M(CH3COOH) = 24 + 4 + 32 = 60."}, {"g": "c3", "lesson": "Bài 13", "q": "Cặp chất nào sau đây là đồng phân cấu tạo của nhau?", "opts": ["CH3OH và C2H5OH.", "CH3CH2OH và CH3OCH3.", "C2H4 và C3H6.", "CH4 và C2H6."], "k": 1, "why": "Cùng CTPT C2H6O nhưng khác cấu tạo (alcohol và ether)."}, {"g": "c3", "lesson": "Bài 14", "q": "Số đồng phân cấu tạo mạch hở ứng với công thức phân tử C4H8 là bao nhiêu (không tính đồng phân hình học)?", "opts": ["2.", "3.", "4.", "5."], "k": 1, "why": "Gồm 3 đồng phân alkene: but-1-ene, but-2-ene và 2-methylpropene."}, {"g": "c4", "lesson": "Bài 15", "q": "Tên gọi theo danh pháp thay thế (IUPAC) của alkane CH3-CH(CH3)-CH3 là gì?", "opts": ["Butane.", "2-methylpropane.", "2-methylbutane.", "Propane."], "k": 1, "why": "Mạch chính 3C (propane), nhánh methyl ở vị trí C số 2 ⇒ 2-methylpropane."}, {"g": "c4", "lesson": "Bài 15", "q": "Khi cho isobutane (2-methylpropane) tác dụng với Cl2 (tỉ lệ 1:1, ánh sáng), sản phẩm thế monochloro chính là gì?", "opts": ["1-chloro-2-methylpropane.", "2-chloro-2-methylpropane.", "1-chlorobutane.", "2-chlorobutane."], "k": 1, "why": "Cl ưu tiên thế vào H của carbon bậc III ở giữa ⇒ 2-chloro-2-methylpropane."}, {"g": "c4", "lesson": "Bài 15", "q": "Đốt cháy hoàn toàn một hydrocarbon X thu được 0,3 mol CO2 và 0,4 mol H2O. X thuộc dãy đồng đẳng nào?", "opts": ["Alkane.", "Alkene.", "Alkyne.", "Arene."], "k": 0, "why": "nH2O > nCO2 nên X là alkane (số C = 0,3 / (0,4 - 0,3) = 3 ⇒ C3H8)."}, {"g": "c4", "lesson": "Bài 16", "q": "Alkene nào sau đây có đồng phân hình học cis – trans?", "opts": ["Ethene.", "Propene.", "But-1-ene.", "Pent-2-ene."], "k": 3, "why": "Pent-2-ene (CH3-CH=CH-CH2-CH3) thỏa mãn mỗi C nối đôi gắn 2 nhóm khác nhau."}, {"g": "c4", "lesson": "Bài 16", "q": "Theo quy tắc Markovnikov, cộng HCl vào 2-methylpropene (CH2=C(CH3)2) thu được sản phẩm chính là gì?", "opts": ["1-chloro-2-methylpropane.", "2-chloro-2-methylpropane.", "2-chlorobutane.", "1-chlorobutane."], "k": 1, "why": "H cộng vào =CH2 (nhiều H hơn), Cl cộng vào =C(CH3)2 (không có H) ⇒ 2-chloro-2-methylpropane."}, {"g": "c4", "lesson": "Bài 16", "q": "Để nhận biết nhanh khí acetylene (C2H2) trong hỗn hợp với ethylene (C2H4), người ta dẫn hỗn hợp qua dung dịch nào?", "opts": ["Dung dịch Br2.", "Dung dịch KMnO4.", "Dung dịch AgNO3 trong NH3.", "Nước cất."], "k": 2, "why": "Chỉ acetylene (alk-1-yne) tạo kết tủa vàng nhạt Ag2C2 với AgNO3/NH3."}, {"g": "c4", "lesson": "Bài 16", "q": "Sản phẩm thu được khi trùng hợp propene (CH2=CH-CH3) là loại polymer thông dụng nào?", "opts": ["PE (polyethylene).", "PP (polypropylene).", "PVC.", "PS."], "k": 1, "why": "Trùng hợp propene thu được polypropylene (PP)."}, {"g": "c4", "lesson": "Bài 16", "q": "Cho 0,1 mol hỗn hợp khí gồm ethylene và acetylene tác dụng vừa đủ với 0,14 mol Br2 trong dung dịch. Phần trăm số mol của acetylene trong hỗn hợp là bao nhiêu?", "opts": ["40%.", "60%.", "50%.", "20%."], "k": 0, "why": "Đặt x = n(C2H4), y = n(C2H2): x + y = 0,1 và x + 2y = 0,14 ⇒ y = 0,04 mol (40%)."}];
+let TF = [{"g": "c1", "lesson": "Bài 1", "stem": "Cho cân bằng: 2SO2(g) + O2(g) ⇌ 2SO3(g) (ΔrH° = -197,8 kJ). Xét các nhận định sau:", "items": [["a) Phản ứng thuận tỏa nhiệt.", true, "ΔrH° < 0."], ["b) Tăng áp suất làm cân bằng chuyển dịch theo chiều thuận.", true, "3 mol khí → 2 mol khí."], ["c) Tăng nhiệt độ làm tăng hiệu suất tạo SO3.", false, "Sai – tăng T chuyển dịch theo chiều nghịch (thu nhiệt)."], ["d) Thêm xúc tác V2O5 giúp phản ứng nhanh đạt cân bằng hơn.", true, "Xúc tác tăng tốc độ thuận và nghịch như nhau."]]}, {"g": "c1", "lesson": "Bài 2 & 3", "stem": "Xét các dung dịch nước ở 25°C: dung dịch A là HCl 0,01 M và dung dịch B là NaOH 0,01 M.", "items": [["a) Dung dịch A có pH = 2.", true, "[H+] = 10^-2 M ⇒ pH = 2."], ["b) Dung dịch B có pH = 12.", true, "[OH-] = 10^-2 M ⇒ pOH = 2 ⇒ pH = 12."], ["c) Trộn 100 mL dung dịch A với 100 mL dung dịch B thu được dung dịch có pH = 7.", true, "Số mol H+ bằng số mol OH- nên trung hòa hoàn toàn."], ["d) Nhỏ phenolphtalein vào dung dịch A thấy xuất hiện màu hồng.", false, "Sai – phenolphtalein không màu trong môi trường acid."]]}, {"g": "c2", "lesson": "Bài 4 & 5", "stem": "Xét các nhận định sau về Nitrogen và Ammonia (NH3):", "items": [["a) N2 có liên kết ba bền nên khá trơ ở nhiệt độ thường.", true, "Năng lượng liên kết N≡N là 945 kJ/mol."], ["b) NH3 có tính base yếu nên làm quỳ tím ẩm hóa xanh.", true, "NH3 + H2O ⇌ NH4+ + OH-."], ["c) Trong phản ứng với CuO đun nóng, NH3 thể hiện tính oxi hóa.", false, "Sai – 2NH3 + 3CuO → 3Cu + N2 + 3H2O, N tăng từ -3 lên 0 nên NH3 có tính khử."], ["d) Muối ammonium NH4HCO3 được dùng làm bột nở trong chế biến thực phẩm.", true, "Nhiệt phân tạo NH3, CO2, H2O bay ra làm bánh xốp."]]}, {"g": "c2", "lesson": "Bài 6, 7 & 8", "stem": "Xét các nhận định sau về HNO3, SO2 và H2SO4:", "items": [["a) Có thể dùng bình sắt hoặc nhôm để đựng H2SO4 đặc, nguội và HNO3 đặc, nguội.", true, "Fe và Al bị thụ động trong hai acid đặc nguội này."], ["b) Khi pha loãng H2SO4 đặc, phải rót từ từ nước vào acid đặc.", false, "Sai – phải rót từ từ ACID ĐẶC vào NƯỚC."], ["c) Khí SO2 làm mất màu dung dịch nước bromine do có tính khử.", true, "SO2 + Br2 + 2H2O → 2HBr + H2SO4."], ["d) Dùng dung dịch BaCl2 để nhận biết ion SO4^2- vì tạo kết tủa trắng BaSO4 không tan trong acid.", true, "Phản ứng đặc trưng nhận biết muối sulfate."]]}, {"g": "c3", "lesson": "Bài 10 & 11", "stem": "Xét các nhận định sau về đại cương hóa học hữu cơ và tách chất:", "items": [["a) Phổ hồng ngoại (IR) giúp xác định các nhóm chức có trong phân tử hợp chất hữu cơ.", true, "Mỗi nhóm chức có vùng số sóng hấp thụ đặc trưng."], ["b) Chưng cất rượu là ứng dụng của phương pháp chiết lỏng – lỏng.", false, "Sai – chưng cất rượu dựa trên sự khác nhau về nhiệt độ sôi (phương pháp chưng cất)."], ["c) Đường kính từ nước mía được tách ra bằng phương pháp kết tinh.", true, "Cô đặc và làm lạnh để đường kết tinh."], ["d) Sắc kí cột dựa trên sự khác nhau về khả năng hấp phụ trên pha tĩnh và hòa tan trong pha động.", true, "Nguyên tắc chuẩn của sắc kí cột."]]}, {"g": "c3", "lesson": "Bài 12 & 13", "stem": "Hợp chất hữu cơ X có công thức phân tử C2H4O2. Xét các nhận định sau:", "items": [["a) Công thức đơn giản nhất của X là C2H4O2.", false, "Sai – tỉ lệ tối giản là 1:2:1 nên CTĐGN là CH2O."], ["b) Trên phổ MS, pic ion phân tử [M+] của X xuất hiện ở m/z = 60.", true, "M(C2H4O2) = 60."], ["c) Nếu trên phổ IR của X có dải tù rất rộng ở 3300–2500 cm^-1 và pic C=O ở 1710 cm^-1 thì X là CH3COOH.", true, "Đặc trưng của nhóm -COOH."], ["d) Hai chất CH3COOH và HCOOCH3 là đồng phân cấu tạo của nhau.", true, "Cùng CTPT C2H4O2 nhưng khác nhóm chức."]]}, {"g": "c4", "lesson": "Bài 15", "stem": "Xét các nhận định sau về Alkane:", "items": [["a) Công thức chung của alkane là CnH2n+2 (n ≥ 1).", true, "Hydrocarbon no, mạch hở."], ["b) Alkane làm mất màu dung dịch nước bromine ở điều kiện thường.", false, "Sai – alkane không phản ứng cộng với Br2 ở điều kiện thường."], ["c) Đốt cháy hoàn toàn alkane luôn thu được nH2O > nCO2.", true, "n(alkane) = nH2O - nCO2 > 0."], ["d) Reforming alkane giúp tăng chỉ số octane cho xăng.", true, "Chuyển mạch thẳng thành mạch nhánh hoặc vòng thơm."]]}, {"g": "c4", "lesson": "Bài 16", "stem": "Xét các nhận định sau về Alkene và Alkyne:", "items": [["a) But-2-ene có đồng phân hình học cis – trans.", true, "Mỗi C ở nối đôi gắn 2 nhóm khác nhau (-H và -CH3)."], ["b) Cộng HBr vào propene thu được sản phẩm chính là 1-bromopropane.", false, "Sai – theo quy tắc Markovnikov, sản phẩm chính là 2-bromopropane."], ["c) Acetylene tác dụng với dung dịch AgNO3/NH3 tạo kết tủa màu vàng nhạt.", true, "CH≡CH + 2AgNO3 + 2NH3 → Ag2C2↓ + 2NH4NO3."], ["d) Cả ethylene và acetylene đều làm mất màu dung dịch KMnO4 ở điều kiện thường.", true, "Liên kết bội dễ bị oxi hóa bởi KMnO4."]]}];
+let currentFilter = "all";
+
+function filteredMC(){ return currentFilter === "all" ? MC : MC.filter(x => x.g === currentFilter); }
+function filteredTF(){ return currentFilter === "all" ? TF : TF.filter(x => x.g === currentFilter); }
+
+function render(){
+  const mcs = filteredMC(), tfs = filteredTF();
+  document.getElementById("mcCount").textContent = mcs.length;
+  document.getElementById("tfCount").textContent = tfs.length;
+  const mcList = document.getElementById("mcList");
+  mcList.innerHTML = "";
+  mcs.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "qcard";
+    div.id = "mc_" + i;
+    div.innerHTML = `
+      <div class="qmeta"><span class="badge">${q.lesson}</span><button class="mini-check" onclick="checkOneMC(${i})">Xem đáp án</button></div>
+      <div class="qtitle">Câu ${i + 1}. ${q.q}</div>
+      <div>${q.opts.map((o, j) => `<label class="option"><input type="radio" name="mc_${i}" value="${j}"><span><strong>${"ABCD"[j]}.</strong> ${o}</span></label>`).join("")}</div>
+      <div class="fb" id="mcfb_${i}"></div>`;
+    mcList.appendChild(div);
+  });
+
+  const tfList = document.getElementById("tfList");
+  tfList.innerHTML = "";
+  tfs.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "qcard";
+    div.id = "tf_" + i;
+    div.innerHTML = `
+      <div class="qmeta"><span class="badge">${q.lesson}</span><button class="mini-check" onclick="checkOneTF(${i})">Xem đáp án</button></div>
+      <div class="qtitle">Câu ${i + 1}. ${q.stem}</div>
+      <div>${q.items.map((it, j) => `
+        <div class="tfrow" id="tfrow_${i}_${j}">
+          <div>${it[0]}</div>
+          <div class="tfchoices">
+            <label><input type="radio" name="tf_${i}_${j}" value="true"> Đúng</label>
+            <label><input type="radio" name="tf_${i}_${j}" value="false"> Sai</label>
+          </div>
+        </div>`).join("")}</div>
+      <div class="fb" id="tffb_${i}"></div>`;
+    tfList.appendChild(div);
+  });
+  document.getElementById("summary").style.display = "none";
+}
+
+function checkOneMC(i){
+  const q = filteredMC()[i];
+  const chosen = document.querySelector(`input[name="mc_${i}"]:checked`);
+  document.querySelectorAll(`#mc_${i} .option`).forEach((el, j) => {
+    el.classList.remove("correct", "wrong");
+    if(j === q.k) el.classList.add("correct");
+    if(chosen && j === Number(chosen.value) && j !== q.k) el.classList.add("wrong");
+  });
+  const ok = !!chosen && Number(chosen.value) === q.k;
+  const fb = document.getElementById("mcfb_" + i);
+  fb.className = "fb show " + (ok ? "good" : "bad");
+  fb.textContent = (ok ? "✓ Chính xác! " : (chosen ? "✗ Chưa đúng. " : "Chưa chọn đáp án. ") + "Đáp án đúng: " + "ABCD"[q.k] + ". ") + q.why;
+  return ok;
+}
+
+function checkOneTF(i){
+  const q = filteredTF()[i];
+  let right = 0;
+  const lines = [];
+  q.items.forEach((it, j) => {
+    const chosen = document.querySelector(`input[name="tf_${i}_${j}"]:checked`);
+    const row = document.getElementById(`tfrow_${i}_${j}`);
+    row.classList.remove("correct", "wrong");
+    if(chosen && (chosen.value === "true") === it[1]){
+      right++;
+      row.classList.add("correct");
+    } else {
+      row.classList.add("wrong");
+    }
+    lines.push(`${"abcd"[j]}) ${it[1] ? "Đúng" : "Sai"} — ${it[2]}`);
+  });
+  const fb = document.getElementById("tffb_" + i);
+  fb.className = "fb show " + (right === 4 ? "good" : "bad");
+  fb.innerHTML = `<strong>Đúng ${right}/4 ý.</strong><br>${lines.join("<br>")}`;
+  return right;
+}
+
+function checkAll(){
+  const mcs = filteredMC(), tfs = filteredTF();
+  let mcOk = 0, tfOk = 0;
+  mcs.forEach((_, i) => { if(checkOneMC(i)) mcOk++; });
+  tfs.forEach((_, i) => { tfOk += checkOneTF(i); });
+  const totalTF = tfs.length * 4;
+  const s = document.getElementById("summary");
+  s.style.display = "block";
+  s.textContent = `Kết quả ôn tập: Phần Trắc nghiệm đúng ${mcOk}/${mcs.length} câu • Phần Đúng/Sai đúng ${tfOk}/${totalTF} ý. Hãy xem phần giải thích ở từng câu để củng cố kiến thức nhé!`;
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function setFilter(f, btn){
+  currentFilter = f;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+function shuffleArr(a){
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+}
+
+function shuffleQuestions(){
+  shuffleArr(MC);
+  shuffleArr(TF);
+  render();
+}
+
+function resetAll(){ render(); }
+render();
+</script>
+</body>
+</html>
